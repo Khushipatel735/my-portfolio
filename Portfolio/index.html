@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khushi Portfolio</title>
+  <style>
+     html {
+    scroll-behavior: smooth;
+  }
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body{
+      background:#f7f9fc;
+      color:#333;
+      line-height:1.6;
+      font-size:16px;
+      font-family: 'open sans', sans-serif;
+    }
+    header{
+      width:100%;
+      background:#0e1b8a;
+      color:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 60px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+    header h2{
+      background:#ff6600;
+      padding:8px 14px;
+      border-radius:50%;
+      color:#fff;
+      
+    }
+    .navbar {
+           display:flex;
+           justify-content:space-around;
+           align-items:center;
+           padding:15px;
+    }
+    nav a{
+      margin:0 12px;
+      color:#fff;
+      text-decoration:none;
+      font-weight:500;
+      transition:.3s;
+    }
+    nav a:hover{color:#ffcc00;}
+
+    .home{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:30px;
+      flex-direction:column;
+      background:#e3f2fd;
+    }
+    .element-to-center{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform: translate(-50%, -50%);
+    }
+    .home-text{
+      max-width:50%;
+      animation: fadeInLeft 1s ease-in-out;
+    }
+    .home-text h1{
+      font-size:2.5rem;
+      margin-bottom:20px;
+      font-weight:700;
+      line-height:1.3;
+    }
+    
+    .home img{
+      width:300px;
+      border-radius:100px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+      animation: fadeInRight 1s ease-in-out;
+    }
+    .header-button{
+      padding: 10px 30px;
+      font-size: 18px;
+      font-weight: 500;
+      color: black;
+      background: linear-gradient(135deg, #d9b8b8, #d8d3d7);
+      border:#0a0909;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 15px rgba(0, 114, 255, 0.2);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .portfolio-button {
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #00c6ff, #b753ad);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 15px rgba(0, 114, 255, 0.2);
+      text-decoration: none;
+      display: inline-block;
+    }
+  .portfolio-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 20px rgba(4, 133, 64, 0.3);
+      background: linear-gradient(135deg, #0e6b02, #339f0f); /* Reversed gradient on hover */
+    }
+
+    .services-bar{
+      background:#cb4d03;
+      text-align:center;
+      padding:15px;
+      color:#fff;
+      font-weight:600;
+      letter-spacing:1px;
+      
+  
+    }
+    .services{
+      text-align:center;
+      padding:50px 20px;
+    }
+    .services h2{
+      color:#006400;
+      margin-bottom:30px;
+      font-size:26px;
+    }
+    .service-boxes{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap: 25px;
+      max-width:1000px;
+      margin:auto;
+    }
+    .service-box{
+      border:2px solid #085407;
+      padding:20px;
+      align-content: center;
+      border-radius:20px;
+      font-weight:500;
+      cursor:pointer;
+      transition:.3s;
+    }
+    .service-box:hover{
+      background:#260036e1;
+      color:#fff;
+      transform:translateY(-5px);
+    }
+
+    .about-section {
+  padding: 60px 20px;
+  background: #f9fbfd;
+}
+
+.about-section h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #2c3e50;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1100px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.about-image img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.about-text p {
+  line-height: 1.7;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.about-text h3 {
+  margin-top: 20px;
+  color: #28a745;
+  font-size: 1.3rem;
+}
+
+.highlight {
+  color: #007bff;
+  font-weight: 600;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.skills li {
+  background: #eef5ff;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+
+
+    .projects{
+      padding:20px 20px;
+      text-align:center;
+      
+      
+     
+}
+    
+    .projects h2{color:#800000;margin-bottom:50px;font-size:2rem;}
+    .projects h2{border-bottom:1px solid black;
+      padding-bottom:5px;}
+    
+    .project-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-around;
+      flex-wrap:wrap;
+      margin-bottom:100px;
+      gap:0px;
+      transition:.3s;
+    }
+    .project-box:hover{transform:scale(1.02);}
+    .project-box img{
+      width:500px;
+      border-radius:50px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+    .right-aligned-image{
+      float:right;
+    }
+    .project-text{
+      max-width:500px;
+      text-align:center;
+      font-style:oblique;
+    }
+    .project-text h3{
+      margin-bottom:10px;
+      color:#006400;
+    }
+
+   
+/* Basic styling for the entire section */
+
+.education-section {
+  font-family: 'Arial', sans-serif; /* Professional font */
+  padding: 60px 20px;
+  background-color: #e3d4d6; /* Light background */
+  border-radius: 20px; /* Rounded corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 1, 2); /* Subtle shadow */
+  max-width: 1000px; /* Constrain width for readability */
+  margin: 200px auto; /* Center the section */
+
+}
+
+.education-section {
+  background-color: #f7fbff;
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 50px auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.education-section h2 {
+  text-align: center;
+  color: #032f5c;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.education-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.education-text {
+  flex: 1;
+  min-width: 280px;
+  color: #333;
+}
+
+.education-text h3 {
+  color: #2a7a2a; /* dark green */
+  font-size: 22px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.education-text .university,
+.education-text .dates,
+.education-text .cgpa {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #0a0909;
+}
+
+.education-text p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 12px;
+  color: #444;
+}
+
+.education-image {
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+}
+
+.education-image img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 100%;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+  border: 6px solid #d9e6f6;
+}
+
+
+
+    .contact{
+      text-align:center;
+      padding:20px 20px;
+    }
+    .contact h2{color:#800000;margin-bottom:30px;font-size:2rem;}
+    .contact h2{
+      border-bottom:1px solid black;
+      padding-bottom:5px;
+ 
+    }
+    .contact p{margin:6px 0;}
+    .contact a{
+      display:block;
+      margin:6px 0;
+      color:#006400;
+      text-decoration:none;
+      font-weight:500;
+      transition:.3s;
+    }
+    .contact a:hover{color:#b8aba2;}
+
+    
+      /* Basic Footer Styling */
+footer {
+    background-color: #000000b6; /* Dark background for contrast */
+    color: #fff; /* White text for readability */
+    padding: 20px 0; /* Vertical padding */
+    text-align: center; /* Center align content */
+    font-family: Arial, sans-serif; /* Readable font */
+    font-size: 0.9em; /* Slightly smaller font size */
+    width: 100%; /* Full width */
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+/* Content within the footer */
+.footer-content {
+    max-width: 1200px; /* Max width for content to prevent stretching on large screens */
+    margin: 0 auto; /* Center the content horizontally */
+    display: flex; /* Use flexbox for layout */
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+    justify-content: space-around; /* Distribute items evenly */
+    align-items: flex-start; /* Align items to the top */
+}
+/* Individual sections within the footer */
+.footer-section {
+    flex: 1; /* Allow sections to grow and shrink */
+    min-width: 200px; /* Minimum width for sections before wrapping */
+    margin: 10px; /* Spacing between sections */
+}
+
+.footer-section h3 {
+    color: #00bcd4; /* Accent color for headings */
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none; /* Remove bullet points from lists */
+    padding: 0;
+}
+
+.footer-section ul li a {
+    color: #fff;
+    text-decoration: none; /* Remove underline from links */
+    display: block; /* Make links block-level for better click area */
+    padding: 5px 0;
+}
+
+.footer-section ul li a:hover {
+    color: #00bcd4; /* Hover effect for links */
+}
+/* Social media icons (example) */
+.social-icons a {
+    color: #fff;
+    font-size: 1.5em; /* Larger size for icons */
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.social-icons a::marker {
+    color: #00bcd4;
+}
+
+
+/* Responsive */
+    @media(max-width:768px){
+      header{flex-direction:column; gap:10px;}
+      .hero{flex-direction:column; text-align:center;}
+      .hero img{margin-top:20px;}
+      .project-box{flex-direction:column; text-align:center;}
+      .project-text{text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+     <a href="#header" class="header-button">👤 Khushi</a>
+    <section id="header"></section>
+  <!--nav-->
+  <nav>
+    <a href="#home">🏠Home</a>
+    <a href="#about">|About</a>
+    <a href="#projects">|Project</a>
+    <a href="#education">|Education</a>
+    <a href="#contact">|Contact</a>
+  </nav>
+</header>
+<!--home-->
+<section class="home">
+  <section id="home" class="home"></section>
+    
+    <div class="home-text">
+      <h1> <pre>      Hey, It's Khushi Patel<br> UI/UX & Product Designer<br>      From Gujarat, India.</h1></div>
+      
+    <img src="images/my pic.jpg" alt="Khushi Photo"><br>
+    
+    <a href="#portfolio" class="portfolio-button">View My Portfolio ▶</a>
+    <section id="portfolio"></section>
+    </div>
+  </section>
+
+
+
+<!--services-->
+  <div class="services-bar">
+    App Design | Website Design | Dashboard | Wireframing
+  </div>
+
+  <section class="services">
+    <h2>Services I Provide</h2>
+    <div class="service-boxes">
+      <div class="service-box">UI/UX Designing</div>
+      <div class="service-box">Website Design</div>
+      <div class="service-box">Graphic Designing</div>
+      <div class="service-box">Web Programming</div>
+      <div class="service-box">Python for Data Science</div>
+    </div>
+  </section>
+
+  <!--About-->
+ <section id="about" class="about-section">
+  <h2>About Me</h2>
+  <div class="about-container">
+    
+    <!-- Left Column: Image -->
+    <div class="about-image">
+      <img src="images/GIRLWITHLAPTOP.jpg" alt="Khushi Patel">
+    </div>
+
+    <!-- Right Column: Text -->
+    <div class="about-text">
+      <p>
+        👤I am <strong>Khushi Patel</strong> from Valsad, currently studying Computer Engineering 
+        at Government Engineering College Dahod. I have strong interests in 
+        <span class="highlight">UI/UX Designing</span> and 
+        <span class="highlight">Website Designing</span>.
+      </p>
+      
+      <p>
+        I have experience in tools like Figma and have also worked on projects such as a 
+        <em>Food Delivery App</em>.
+      </p>
+
+      <h3>🚀Summer Internship</h3>
+      <p>
+        Successfully completed my internship at <strong>Microsoft</strong> as part of the Training Program on 
+        <span class="highlight">Azure Infrastructure</span>.  
+        Earned a <strong>Microsoft Internship Certificate</strong> with hands-on experience in 
+        Azure Cloud Services, Resource Management, and Deployment.
+
+       <p>Click below to open the image:</p>
+  <a href="images/Certificate.jpg" target="_blank">Microsoft Certificate</a>
+  
+
+
+<h3>👩‍💻Languages I Know</h3>
+      <ul class="skills">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JAVA</li>
+        <li>PYTHON</li>
+        <li>C</li>
+        <li>PHP</li>
+      </ul>
+    </div>
+</div>
+</section>
+
+<!--project-->
+  <section class="projects">
+    <section id="projects" class="projects"></section>
+    <h2>Projects</h2>
+    <div class="project-box">
+      <img src= "images/AI assistant.jpg"alt="AI Assistant">
+      <div class="project-text">
+        
+        <a href="https://stalwart-hummingbird-742063.netlify.app" target="_blank">
+        <h3><u>AI-Powered Personal Assistant</u></h3></a>
+        <p>it interaction revolve around helping users organize, manage, and track their tasks efficiently. these interaction are typically designed user experience for task creation, management, and tracking while incorporating features like reminders, prioritization, and collaboration.</p>
+         </div>
+    </div>
+    
+    <div class="project-box">
+      <img src="images/food image.webp" alt="Food App">
+      <div class="project-text">
+        
+        <a href= "images/Recording food .mp4" target="_blank">
+        <h3><u>Find Your Best Food</u></h3></a>
+        <p>Designed an interactive and visually appealing food ordering application ui in figma , focusing on intuitive navigation, engaging visuals, and a smooth user experience. The design includes essential features like restaurant browsing ,menu selection, cart management , and checkout flow.</p>
+        
+      </div>
+    </div>
+    </div>
+    <div>
+      
+    </div>
+    <div class="project-box">
+      <img src="images/forportfolio.png" alt="Personal Portfolio">
+      <div class="project-text">
+       <a href=https://www.figma.com/design/usdEu3xLhgsW0uTvi4EZb6/Portfolio?node-id=7-25&t=NTOMxErKXaySvG1M-1 target="_blank">
+        <h3><u>Personal Portfolio Website (Figma)</u></h3></a>
+        <p>Designed a clean and modern personal portfolio website in Figma, emphasizing simplicity, intuitive navigation, and engaging visuals. The design highlights sections such as About Me, Skills, Projects, and Contact, ensuring a professional and user-friendly experience. The layout is responsive and visually consistent, reflecting a strong personal brand and smooth presentation of work.
+      </p>
+      </div>
+    </div>
+    </section>
+
+ <section class="education-section">
+  <section id="education" class="education"></section>
+  <h2>🎓 Education</h2>
+
+  <div class="education-content">
+    <!-- Left: Text Content -->
+    <div class="education-text">
+      <h3>Bachelor of Engineering (BE) in Computer Engineering</h3>
+      <p class="university">Gujarat Technological University (GTU)</p>
+      <p class="dates">2022 - Present | Expected Graduation: 2026</p>
+      <p class="cgpa"><b>Current CGPA: 8.02 / 10</b></p>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="education-image">
+      <img src="images/education.jpg" alt="Education">
+    </div>
+  </div>
+</section>
+ 
+<!--contect-->
+  <section class="contact">
+    <section id="contact" class="contact">
+</section>
+    <h2>Contact</h2>
+    <p>📞 +91 7016508950</p>
+    <p>✉ patelkhushi0703@gmail.com</p>
+    <p>✉ khushi.220180107040@gmail.com</p>
+    <a href="https://www.linkedin.com/in/khushi-patel-330242331?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">LinkedIn Profile</a>
+  </section>
+  <section id="home" class="home"></section>
+
+<!--footer-->
+<footer>
+    📍Kundi, Bhinar Faliya, At Post: Dungri (396375), Valsad, Gujarat
+  </footer>
+
+</body>
+</html>
+
+
